@@ -44,6 +44,6 @@ public:
 
     std::size_t getCardCount() const;
 
-    
+    const Card* getCard(std::size_t index) const;
 
 };
