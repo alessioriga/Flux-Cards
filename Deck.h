@@ -2,6 +2,7 @@
 
 #include <vector>
 #include "Card.h"
+#include <cstddef>
 
 /**
  * @brief Represents and manages the Flux Deck card deck.
@@ -40,5 +41,9 @@ public:
      * of dynamically allocated cards with another deck.
      */
     Deck& operator=(const Deck&) = delete;
+
+    std::size_t getCardCount() const;
+
+    
 
 };
