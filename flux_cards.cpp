@@ -1,6 +1,7 @@
 // flux_cards_start.cpp : This file contains the 'main' function. Program execution begins and ends there.
 //
 #include "Card.h"
+#include "Deck.h"
 #include <iostream>
 #include <cstdlib> // Needed for rand() and srand()
 #include <ctime>   // Needed for time()
@@ -24,12 +25,55 @@ int get_card_value(char card_value);
 
 int main()
 {
-	Card testCard('C', "Saturn", false);
+	Deck myDeck;
+	cout << "Total cards: " << myDeck.getCardCount() << endl;
+	
+	
+	for (size_t i = 0; i < myDeck.getCardCount(); i++)
+	{
+		const Card* currentCard = myDeck.getCard(i);
+		if (currentCard != nullptr) 
+		{
+			cout << currentCard->getValue()
+				<< " of " << currentCard->getSuit()
+				<< " with a " << (currentCard->getCharge() ? "Positive" : "Negative")
+				<< " charge" << endl;
+		}
 
-	cout << "Card value: " << testCard.getValue() << endl;
-	cout << "Card suit: " << testCard.getSuit() << endl;
-	cout << "Card charge: "
-		<< (testCard.getCharge() ? "Positive" : "Negative") << endl;
+	}
+
+
+	// Check the deck for duplicate cards.
+	bool hasDuplicates = false;
+
+	for (size_t i = 0; i < myDeck.getCardCount(); i++)
+	{
+		const Card* card1 = myDeck.getCard(i);
+
+		for (size_t j = i + 1; j < myDeck.getCardCount(); j++)
+		{
+			const Card* card2 = myDeck.getCard(j);
+
+			if (card1->getValue() == card2->getValue() &&
+				card1->getSuit() == card2->getSuit() &&
+				card1->getCharge() == card2->getCharge())
+			{
+				hasDuplicates = true;
+			}
+		}
+	}
+
+	if (hasDuplicates)
+	{
+		cout << "Duplicate cards found!" << endl;
+	}
+	else
+	{
+		cout << "All cards are unique!" << endl;
+	}
+
+
+	
 	// Get a different random number each time the program runs
 	srand(time(0));
 	//create a vector of pointers to a card struct
