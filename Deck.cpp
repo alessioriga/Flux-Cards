@@ -51,3 +51,20 @@ Deck::~Deck()
 		delete card;
 	}
 }
+
+size_t Deck::getCardCount() const
+{
+	return this->cards.size();
+}
+
+const Card* Deck::getCard(std::size_t index) const
+{
+	if (index < cards.size())
+	{
+		return cards[index];
+	}
+	else
+	{
+		return nullptr;
+	}
+}
