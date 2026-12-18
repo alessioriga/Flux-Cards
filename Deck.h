@@ -49,7 +49,7 @@ public:
 	 * 
 	 * @param index The position of the card in the deck.
 	 * @return A pointer to the requested card, or nullptr if the index is invalid.
-	*/
+	 */
 	const Card* getCard(std::size_t index) const;
 
 };
