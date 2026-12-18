@@ -1,5 +1,8 @@
 #include "Deck.h"
 
+#include <algorithm>
+#include <random>
+
 using namespace std;
 
 Deck::Deck()
@@ -67,4 +70,12 @@ const Card* Deck::getCard(std::size_t index) const
 	{
 		return nullptr;
 	}
+}
+
+void Deck::shuffle()
+{
+	random_device rd;
+	mt19937 generator(rd());
+
+	std::shuffle(this->cards.begin(), this->cards.end(), generator);
 }

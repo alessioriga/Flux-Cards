@@ -20,6 +20,12 @@ void shuffle_cards(vector <Card*>& flux_deck);
 void test_shuffle(vector <Card*>& flux_deck); //this function is only for demo purposes
 void play_game(vector <Card*>& flux_deck);
 int get_card_value(char card_value);
+/**
+ * @brief Displays all cards in the deck.
+ *
+ * @param deck The deck to display.
+ */
+void displayDeck(const Deck& deck);
 
 
 
@@ -27,21 +33,13 @@ int main()
 {
 	Deck myDeck;
 	cout << "Total cards: " << myDeck.getCardCount() << endl;
-	
-	
-	for (size_t i = 0; i < myDeck.getCardCount(); i++)
-	{
-		const Card* currentCard = myDeck.getCard(i);
-		if (currentCard != nullptr) 
-		{
-			cout << currentCard->getValue()
-				<< " of " << currentCard->getSuit()
-				<< " with a " << (currentCard->getCharge() ? "Positive" : "Negative")
-				<< " charge" << endl;
-		}
+	cout << "Before Shuffle:" << endl;
+	displayDeck(myDeck);
 
-	}
+	myDeck.shuffle();
 
+	cout << "After Shuffle:" << endl;
+	displayDeck(myDeck);
 
 	// Check the deck for duplicate cards.
 	bool hasDuplicates = false;
@@ -197,4 +195,21 @@ bool get_charge(int counter) {
 		theCharge = false;
 	}
 	return theCharge;
+}
+
+void displayDeck(const Deck& deck)
+{
+	for (size_t i = 0; i < deck.getCardCount(); i++)
+	{
+		const Card* currentCard = deck.getCard(i);
+
+		if (currentCard != nullptr)
+		{
+			cout << currentCard->getValue()
+				<< " of " << currentCard->getSuit()
+				<< " with a "
+				<< (currentCard->getCharge() ? "Positive" : "Negative")
+				<< " charge" << endl;
+		}
+	}
 }
