@@ -2,19 +2,12 @@
 //
 #include "Card.h"
 #include "Deck.h"
-#include <iostream>
-#include <cstdlib> // Needed for rand() and srand()
-#include <ctime>   // Needed for time()
-#include <vector> //need for vectors
-#include <algorithm> //needed for the random shuffle
-#include <random>
 
+#include <cstddef>
+#include <iostream>
 
 using namespace std;
 
-bool get_charge(int counter);
-string get_suit();
-char get_value();
 void play_game(const Deck& deck);
 int get_card_value(char card_value);
 /**
@@ -110,34 +103,6 @@ int get_card_value(char the_card_value) {
 		break;
 	}
 	return int_value;
-}
-
-//return the value for each card
-char get_value() {
-	char values[5] = { 'A', 'B', 'C', 'D', 'E'};
-	int randomNum = rand() % 5;
-	return values[randomNum];
-}
-
-//return the suit for each card
-string get_suit() {
-	string suits[5] = { "Mercury", "Venus", "Mars", "Jupiter", "Saturn"};
-	// Generate a random number between 0 and 4
-	int randomNum = rand() % 5;
-	return suits[randomNum];
-}
-
-//get the charge for each card
-bool get_charge(int counter) {
-	bool theCharge;
-
-	if (counter % 2 == 0) {
-		theCharge = true;
-	}
-	else {
-		theCharge = false;
-	}
-	return theCharge;
 }
 
 void displayDeck(const Deck& deck)
