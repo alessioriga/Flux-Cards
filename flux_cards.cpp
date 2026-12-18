@@ -15,10 +15,7 @@ using namespace std;
 bool get_charge(int counter);
 string get_suit();
 char get_value();
-void create_deck(vector <Card*>& flux_deck);
-void shuffle_cards(vector <Card*>& flux_deck);
-void test_shuffle(vector <Card*>& flux_deck); //this function is only for demo purposes
-void play_game(vector <Card*>& flux_deck);
+void play_game(const Deck& deck);
 int get_card_value(char card_value);
 /**
  * @brief Displays all cards in the deck.
@@ -27,8 +24,6 @@ int get_card_value(char card_value);
  */
 void displayDeck(const Deck& deck);
 
-
-
 int main()
 {
 	Deck myDeck;
@@ -36,10 +31,14 @@ int main()
 	cout << "Before Shuffle:" << endl;
 	displayDeck(myDeck);
 
+	// Shuffle the deck.
 	myDeck.shuffle();
 
 	cout << "After Shuffle:" << endl;
 	displayDeck(myDeck);
+
+	// Play a round using the new deck.
+	play_game(myDeck);
 
 	// Check the deck for duplicate cards.
 	bool hasDuplicates = false;
@@ -69,43 +68,25 @@ int main()
 	{
 		cout << "All cards are unique!" << endl;
 	}
-
-
 	
-	// Get a different random number each time the program runs
-	srand(time(0));
-	//create a vector of pointers to a card struct
-	//in real life we do not make copies of cards as we play, so it makes sense to use pointers
-	vector<Card*> flux_deck;
-
-	//populate the vector with cards
-	create_deck(flux_deck);
-
-	//shuffle the cards
-	cout << "Before Shuffle" << endl;
-	//test with the first few
-	test_shuffle(flux_deck);
-
-	shuffle_cards(flux_deck);
-	cout << "After Shuffle" << endl;
-	test_shuffle(flux_deck);
-	play_game(flux_deck);
 }
 
-void play_game(vector <Card*>& flux_deck) {
-	Card* computer_card = flux_deck[0];
-	Card* human_card = flux_deck[1];
+void play_game(const Deck& deck) 
+{
+	const Card* computer_card = deck.getCard(0);
+	const Card* human_card = deck.getCard(1);
 
 	int computer_value = get_card_value(computer_card->getValue());
 	int human_value = get_card_value(human_card->getValue());
+
 	if (computer_value > human_value) {
-		cout << "Computer wins!";
+		cout << "Computer wins!" << endl;
 	}
 	else if (human_value > computer_value) {
-		cout << "Human wins!";
+		cout << "Human wins!" << endl;
 	}
 	else {
-		cout << "A draw!";
+		cout << "A draw!" << endl;
 	}
 }
 
@@ -130,44 +111,6 @@ int get_card_value(char the_card_value) {
 	}
 	return int_value;
 }
-
-void create_deck(vector <Card*>& flux_deck) {
-	bool charge;
-	string suit;
-	char value;
-
-	for (int i = 0; i < 50; i++) {
-
-		value = get_value();
-		suit = get_suit();
-		charge = get_charge(i);
-
-		//put a new card on the heap and assign it to a pointer
-		Card* theCard = new Card{ value, suit, charge };
-		flux_deck.push_back(theCard);
-	}
-}
-
-void test_shuffle(vector <Card*>& flux_deck) {
-	//notice the two different ways of writing the values of the cards
-	for (int i = 0; i < 5; i++) {
-		cout << flux_deck[i]->getValue() 
-		<< " of " << flux_deck[i]->getSuit() 
-		<< " with a " 
-		<< (flux_deck[i]->getCharge() ? "Positive" : "Negative") 
-		<< " charge" << endl;
-	}
-}
-
-//we send in a vector of points - no need to return a value
-void shuffle_cards(vector<Card*>& flux_deck)
-{
-	std::random_device rd;
-	std::mt19937 generator(rd());
-
-	std::shuffle(flux_deck.begin(), flux_deck.end(), generator);
-}
-
 
 //return the value for each card
 char get_value() {
