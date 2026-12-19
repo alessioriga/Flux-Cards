@@ -2,14 +2,13 @@
 //
 #include "Card.h"
 #include "Deck.h"
+#include "FluxGame.h"
 
 #include <cstddef>
 #include <iostream>
 
 using namespace std;
 
-void play_game(const Deck& deck);
-int get_card_value(char card_value);
 /**
  * @brief Displays all cards in the deck.
  *
@@ -29,9 +28,6 @@ int main()
 
 	cout << "After Shuffle:" << endl;
 	displayDeck(myDeck);
-
-	// Play a round using the new deck.
-	play_game(myDeck);
 
 	// Check the deck for duplicate cards.
 	bool hasDuplicates = false;
@@ -61,48 +57,10 @@ int main()
 	{
 		cout << "All cards are unique!" << endl;
 	}
-	
-}
 
-void play_game(const Deck& deck) 
-{
-	const Card* computer_card = deck.getCard(0);
-	const Card* human_card = deck.getCard(1);
-
-	int computer_value = get_card_value(computer_card->getValue());
-	int human_value = get_card_value(human_card->getValue());
-
-	if (computer_value > human_value) {
-		cout << "Computer wins!" << endl;
-	}
-	else if (human_value > computer_value) {
-		cout << "Human wins!" << endl;
-	}
-	else {
-		cout << "A draw!" << endl;
-	}
-}
-
-int get_card_value(char the_card_value) {
-	int int_value;
-	switch (the_card_value) {
-	case 'A':
-		int_value = 1 ;
-		break;
-	case 'B':
-		int_value = 2;
-		break;
-	case 'C':
-		int_value = 3;
-		break;
-	case 'D':
-		int_value = 4;
-		break;
-	case 'E':
-		int_value = 5;
-		break;
-	}
-	return int_value;
+	// Create and start a new Flux Deck game.
+	FluxGame game;
+	game.play();
 }
 
 void displayDeck(const Deck& deck)
