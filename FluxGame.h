@@ -12,6 +12,11 @@ private:
 	Deck deck;
 
 	/**
+	 * @brief Stores the current round number.
+	 */
+	int currentRound;
+
+	/**
 	 * @brief Converts a card's letter into its numerical value.
 	 * 
 	 * @param value The card value from A to E.
