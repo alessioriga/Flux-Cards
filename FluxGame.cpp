@@ -71,6 +71,29 @@ void FluxGame::play()
 		return;
 	}
 
+	// Stage 2: Calculate the planetary suit bonuses.
+	int computerBonus = this->getSuitBonus(
+		computerCard->getSuit(),
+		humanCard->getSuit()
+	);
+
+	int humanBonus = this->getSuitBonus(
+		humanCard->getSuit(),
+		computerCard->getSuit()
+	);
+
+	// Display the bonuses for testing.
+	cout << "Computer suit bonus: +" << computerBonus << endl;
+	cout << "Human suit bonus: +" << humanBonus << endl;
+
+	// Apply the Stage 2 bonuses to the adjusted card values.
+	computerValue += computerBonus;
+	humanValue += humanBonus;
+
+	// Display the updated values for testing.
+	cout << "Computer final value: " << computerValue << endl;
+	cout << "Human final value: " << humanValue << endl;
+
 	// Compare the numerical values of both cards.
 	if (computerValue > humanValue)
 	{
@@ -103,4 +126,44 @@ int FluxGame::getCardValue(char value) const
 	default:
 		return 0;
 	}
+}
+
+int FluxGame::getSuitBonus(const string& playerSuit, const string& opponentSuit) const
+{
+	const string suits[5] = {
+		"Mercury", "Venus", "Mars", "Jupiter", "Saturn"
+	};
+
+	int playerIndex = -1;
+	int opponentIndex = -1;
+
+	// Find the position of each suit.
+	for (int i = 0; i < 5; i++)
+	{
+		if (playerSuit == suits[i])
+		{
+			playerIndex = i;
+		}
+
+		if (opponentSuit == suits[i])
+		{
+			opponentIndex = i;
+		}
+	}
+
+	// Return no bonus if either suit is invalid.
+	if (playerIndex == -1 || opponentIndex == -1)
+	{
+		return 0;
+	}
+
+	// Calculate the circular distance between the suits.
+	int distance = (opponentIndex - playerIndex + 5) % 5;
+
+	if (distance == 1 || distance == 2)
+	{
+		return distance;
+	}
+
+	return 0;
 }

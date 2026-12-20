@@ -24,6 +24,14 @@ private:
 	 */
 	int getCardValue(char value) const;
 
+	/**
+	 * @brief Calculates the bonus awarded by comparing two planetary suits.
+	 * 
+	 * @param playerSuit The suit of the player's card.
+	 * @param opponentSuit The suit of the opponent's card.
+	 * @return The bonus value: 0, 1 or 2.
+	 */
+	int getSuitBonus(const std::string& playerSuit, const std::string& opponentSuit) const;
 
 public:
 	/**
