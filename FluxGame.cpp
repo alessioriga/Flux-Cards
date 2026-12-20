@@ -32,6 +32,10 @@ void FluxGame::play()
 	int computerValue = this->getCardValue(computerCard->getValue());
 	int humanValue = this->getCardValue(humanCard->getValue());
 
+	// Get the charge of each card.
+	bool computerCharge = computerCard->getCharge();
+	bool humanCharge = humanCard->getCharge();
+
 	// Display the current round.
 	cout << "Round: " << this->currentRound << endl;
 
@@ -105,7 +109,25 @@ void FluxGame::play()
 	}
 	else
 	{
-		cout << "Draw!" << endl;
+		// Stage 3: Compare card charges when values are equal.
+		if (computerCharge == humanCharge)
+		{
+			cout << "Draw! Both cards have the same charge." << endl;
+		}
+		else
+		{
+			// Determine the winning charge based on the round number.
+			bool winningCharge = (this->currentRound % 2 == 0);
+
+			if (computerCharge == winningCharge)
+			{
+				cout << "Computer wins by charge" << endl;
+			}
+			else
+			{
+				cout << "Human wins by charges." << endl;
+			}
+		}
 	}
 }
 
