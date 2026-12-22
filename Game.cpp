@@ -30,10 +30,16 @@ void Game::play()
 		cout << endl;
 		cout << "--- Round " << this->currentRound << " ---" << endl;
 
-		this->playRound();
+		// Stop the game if the round cannot be completed.
+		if (!this->playRound())
+		{
+			cout << "Game stopped due to an error." << endl;
+			return;
+		}
 
 		// Move to the next round.
 		this->currentRound++;
+
 	}
 	// Display the final game result.
 	cout << endl;
@@ -57,7 +63,7 @@ void Game::play()
 	}
 }
 
-void Game::playRound()
+bool Game::playRound()
 {
 	// Calculate the card positions for the current round.
 	size_t computerIndex = (this->currentRound - 1) * 2;
@@ -66,6 +72,15 @@ void Game::playRound()
 	// Get two different cards for each round.
 	const Card* computerCard = this->deck.getCard(computerIndex);
 	const Card* humanCard = this->deck.getCard(humanIndex);
+
+
+
+	// Ensure both card pointers are valid before using them.
+	if (computerCard == nullptr || humanCard == nullptr)
+	{
+		cout << "Error: Unable to retrieve the cards for this round." << endl;
+		return false;
+	}
 
 	// Display the cards selected for the round.
 	this->displayCard(computerCard, "Computer");
@@ -106,7 +121,7 @@ void Game::playRound()
 	{
 		cout << "Draw! Both cards are out of range." << endl;
 		this->displayScores();
-		return;
+		return true;
 	}
 	else if (computerOutOfRange)
 	{
@@ -115,7 +130,7 @@ void Game::playRound()
 
 		cout << "Human wins! Computer card is out of range." << endl;
 		this->displayScores();
-		return;
+		return true;
 	}
 	else if (humanOutOfRange)
 	{
@@ -124,7 +139,7 @@ void Game::playRound()
 
 		cout << "Computer wins! Human card is out of range" << endl;
 		this->displayScores();
-		return;
+		return true;
 	}
 
 	// Stage 2: Calculate the planetary suit bonuses.
@@ -200,6 +215,8 @@ void Game::playRound()
 
 	// Display the scores after the round.
 	this->displayScores();
+
+	return true;
 }
 
 int Game::getCardValue(char value) const

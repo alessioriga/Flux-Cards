@@ -64,9 +64,11 @@ private:
 	/**
 	 * @brief Plays a single round of Flux Deck.
 	 *
-	 * @details Applies the three game stages and updates the players' scores.
+	 * @details Applies the game stages and updates the players' scores.
+	 *
+	 * @return True if the round completes successfully, false if an error occurs.
 	 */
-	void playRound();
+	bool playRound();
 
 public:
 	/**
