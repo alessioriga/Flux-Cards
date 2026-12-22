@@ -17,6 +17,16 @@ private:
 	int currentRound;
 
 	/**
+	 * @brief Stores the computer's total score. 
+	 */
+	int computerScore;
+
+	/**
+	 * @brief Stores the human player's total scores.
+	 */
+	int humanScore;
+
+	/**
 	 * @brief Converts a card's letter into its numerical value.
 	 * 
 	 * @param value The card value from A to E.
@@ -32,6 +42,11 @@ private:
 	 * @return The bonus value: 0, 1 or 2.
 	 */
 	int getSuitBonus(const std::string& playerSuit, const std::string& opponentSuit) const;
+
+	/**
+	 * @brief Displays the current scores of both players.
+	 */
+	void displayScores() const;
 
 public:
 	/**

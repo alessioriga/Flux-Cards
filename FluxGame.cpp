@@ -9,6 +9,10 @@ FluxGame::FluxGame()
 	// Start the game from round one.
 	this->currentRound = 1;
 
+	// Initialise both players' scores.
+	this->computerScore = 0;
+	this->humanScore = 0;
+
 	// Shuffle the deck when a game is created.
 	this->deck.shuffle();
 }
@@ -53,7 +57,7 @@ void FluxGame::play()
 
 	// Display the numerical values for testing.
 	cout << "Computer value: " << computerValue << endl;
-	cout << "Human Value: " << humanValue << endl;
+	cout << "Human value: " << humanValue << endl;
 
 	// Check whether either card exceeds the Stage 1 limits.
 	bool computerOutOfRange = computerValue < 1 || computerValue > 5;
@@ -62,16 +66,25 @@ void FluxGame::play()
 	if (computerOutOfRange && humanOutOfRange)
 	{
 		cout << "Draw! Both cards are out of range." << endl;
+		this->displayScores();
 		return;
 	}
 	else if (computerOutOfRange)
 	{
+		// Award one point to the human player.
+		this->humanScore++;
+
 		cout << "Human wins! Computer card is out of range." << endl;
+		this->displayScores();
 		return;
 	}
 	else if (humanOutOfRange)
 	{
+		// Award one point to the computer
+		this->computerScore++;
+
 		cout << "Computer wins! Human card is out of range" << endl;
+		this->displayScores();
 		return;
 	}
 
@@ -101,10 +114,16 @@ void FluxGame::play()
 	// Compare the numerical values of both cards.
 	if (computerValue > humanValue)
 	{
+		// Award one point to the computer.
+		this->computerScore++;
+
 		cout << "Computer wins!" << endl;
 	}
 	else if (humanValue > computerValue)
 	{
+		// Award one point to the human player.
+		this->humanScore++;
+
 		cout << "Human wins!" << endl;
 	}
 	else
@@ -112,6 +131,10 @@ void FluxGame::play()
 		// Stage 3: Compare card charges when values are equal.
 		if (computerCharge == humanCharge)
 		{
+			// Award one point to each player.
+			this->computerScore++;
+			this->humanScore++;
+
 			cout << "Draw! Both cards have the same charge." << endl;
 		}
 		else
@@ -121,14 +144,23 @@ void FluxGame::play()
 
 			if (computerCharge == winningCharge)
 			{
+				// Award one point to the computer.
+				this->computerScore++;
+
 				cout << "Computer wins by charge" << endl;
 			}
 			else
 			{
+				// Award one point to the human player.
+				this->humanScore++;
+
 				cout << "Human wins by charges." << endl;
 			}
 		}
 	}
+
+	// Display the scores after the round.
+	this->displayScores();
 }
 
 int FluxGame::getCardValue(char value) const
@@ -188,4 +220,12 @@ int FluxGame::getSuitBonus(const string& playerSuit, const string& opponentSuit)
 	}
 
 	return 0;
+}
+
+void FluxGame::displayScores() const
+{
+	cout << endl;
+	cout << "--- Scoreboard ---" << endl;
+	cout << "Computer: " << this->computerScore << endl;
+	cout << "Human: " << this->humanScore << endl;
 }
