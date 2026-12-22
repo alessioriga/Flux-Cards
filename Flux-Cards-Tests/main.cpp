@@ -3,6 +3,7 @@
 #include <iostream>
 
 #include "Deck.h"
+#include "Card.h"
 
 using namespace std;
 
@@ -10,6 +11,26 @@ int main()
 {
     // Create a deck for testing.
     Deck deck;
+
+    // Create a card with known properties.
+    Card testCard('C', "Mars", true);
+
+    // Verify that the card getters return the expected values.
+    assert(testCard.getValue() == 'C');
+    assert(testCard.getSuit() == "Mars");
+    assert(testCard.getCharge() == true);
+
+    cout << "Card properties test passed!" << endl;
+
+    // Create a card with a negative charge.
+    Card negativeCard('E', "Saturn", false);
+
+    // Verify the card properties.
+    assert(negativeCard.getValue() == 'E');
+    assert(negativeCard.getSuit() == "Saturn");
+    assert(negativeCard.getCharge() == false);
+
+    cout << "Negative charge card test passed!" << endl;
 
     // Verify that the deck contains exactly 50 cards.
     assert(deck.getCardCount() == 50);
