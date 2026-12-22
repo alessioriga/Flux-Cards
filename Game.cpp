@@ -39,7 +39,6 @@ void Game::play()
 
 		// Move to the next round.
 		this->currentRound++;
-
 	}
 	// Display the final game result.
 	cout << endl;
@@ -47,7 +46,6 @@ void Game::play()
 	cout << "Computer score: " << this->computerScore << endl;
 	cout << "Human score: " << this->humanScore << endl;
 	cout << endl;
-
 
 	if (this->computerScore > this->humanScore)
 	{
@@ -72,8 +70,6 @@ bool Game::playRound()
 	// Get two different cards for each round.
 	const Card* computerCard = this->deck.getCard(computerIndex);
 	const Card* humanCard = this->deck.getCard(humanIndex);
-
-
 
 	// Ensure both card pointers are valid before using them.
 	if (computerCard == nullptr || humanCard == nullptr)
@@ -274,7 +270,6 @@ int Game::getSuitBonus(const string& playerSuit, const string& opponentSuit) con
 	{
 		return distance;
 	}
-
 	return 0;
 }
 
@@ -288,7 +283,6 @@ void Game::displayScores() const
 
 void Game::displayCard(const Card* card, const string& playerName) const 
 {
-
 	// Check that the card pointer is valid.
 	if (card == nullptr)
 	{
