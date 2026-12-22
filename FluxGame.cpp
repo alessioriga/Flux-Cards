@@ -9,6 +9,9 @@ FluxGame::FluxGame()
 	// Start the game from round one.
 	this->currentRound = 1;
 
+	// Set the total number of rounds.
+	this->totalRounds = 5;
+
 	// Initialise both players' scores.
 	this->computerScore = 0;
 	this->humanScore = 0;
@@ -21,9 +24,49 @@ void FluxGame::play()
 {
 	cout << "Starting Flux Deck..." << endl;
 
+	// Play rounds until the game is complete.
+	while (this->currentRound <= this->totalRounds && this->currentRound * 2 <= this->deck.getCardCount())
+	{
+		cout << endl;
+		cout << "--- Round " << this->currentRound << " ---" << endl;
+
+		this->playRound();
+
+		// Move to the next round.
+		this->currentRound++;
+	}
+	// Display the final game result.
+	cout << endl;
+	cout << "--- Final Result ---" << endl;
+	cout << "Computer score: " << this->computerScore << endl;
+	cout << "Human score: " << this->humanScore << endl;
+	cout << endl;
+
+
+	if (this->computerScore > this->humanScore)
+	{
+		cout << "Computer wins the game!" << endl;
+	}
+	else if (this->humanScore > this->computerScore)
+	{
+		cout << "Human wins the game!" << endl;
+	}
+	else
+	{
+		cout << "The game ends in a draw!" << endl;
+	}
+}
+
+void FluxGame::playRound()
+{
 	// Get the first two cards from the shuffled deck.
-	const Card* computerCard = this->deck.getCard(0);
-	const Card* humanCard = this->deck.getCard(1);
+	// Calculate the card positions for the current round.
+	size_t computerIndex = (this->currentRound - 1) * 2;
+	size_t humanIndex = computerIndex + 1;
+
+	// Get two different cards for each round.
+	const Card* computerCard = this->deck.getCard(computerIndex);
+	const Card* humanCard = this->deck.getCard(humanIndex);
 
 	// Display the cards selected for the round.
 	cout << "Computer: " << computerCard->getValue()

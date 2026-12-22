@@ -17,6 +17,11 @@ private:
 	int currentRound;
 
 	/**
+	 * @brief Stores the total number of rounds in a game.
+	 */
+	int totalRounds;
+
+	/**
 	 * @brief Stores the computer's total score. 
 	 */
 	int computerScore;
@@ -47,6 +52,13 @@ private:
 	 * @brief Displays the current scores of both players.
 	 */
 	void displayScores() const;
+
+	/**
+	 * @brief Plays a single round of Flux Deck.
+	 *
+	 * @details Applies the three game stages and updates the players' scores.
+	 */
+	void playRound();
 
 public:
 	/**
