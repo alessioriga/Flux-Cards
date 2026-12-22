@@ -3,5 +3,6 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
+  <Project Path="Flux-Cards-Tests/Flux-Cards-Tests.vcxproj" Id="2ddac3f7-0395-4458-b347-1cfcef62aec9" />
   <Project Path="Flux-Cards.vcxproj" Id="5049d4de-5b18-4004-afa6-cc706e75dd4b" />
 </Solution>
