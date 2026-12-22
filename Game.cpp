@@ -1,10 +1,10 @@
-#include "FluxGame.h"
+#include "Game.h"
 
 #include <iostream>
 
 using namespace std;
 
-FluxGame::FluxGame()
+Game::Game()
 {
 	// Start the game from round one.
 	this->currentRound = 1;
@@ -20,7 +20,7 @@ FluxGame::FluxGame()
 	this->deck.shuffle();
 }
 
-void FluxGame::play()
+void Game::play()
 {
 	cout << "Starting Flux Deck..." << endl;
 
@@ -57,9 +57,8 @@ void FluxGame::play()
 	}
 }
 
-void FluxGame::playRound()
+void Game::playRound()
 {
-	// Get the first two cards from the shuffled deck.
 	// Calculate the card positions for the current round.
 	size_t computerIndex = (this->currentRound - 1) * 2;
 	size_t humanIndex = computerIndex + 1;
@@ -69,11 +68,8 @@ void FluxGame::playRound()
 	const Card* humanCard = this->deck.getCard(humanIndex);
 
 	// Display the cards selected for the round.
-	cout << "Computer: " << computerCard->getValue()
-		<< " of " << computerCard->getSuit() << endl;
-
-	cout << "Human: " << humanCard->getValue()
-		<< " of " << humanCard->getSuit() << endl;
+	this->displayCard(computerCard, "Computer");
+	this->displayCard(humanCard, "Human");
 
 	// Convert the card letters into numerical value.
 	int computerValue = this->getCardValue(computerCard->getValue());
@@ -206,7 +202,7 @@ void FluxGame::playRound()
 	this->displayScores();
 }
 
-int FluxGame::getCardValue(char value) const
+int Game::getCardValue(char value) const
 {
 	switch (value)
 	{
@@ -225,7 +221,7 @@ int FluxGame::getCardValue(char value) const
 	}
 }
 
-int FluxGame::getSuitBonus(const string& playerSuit, const string& opponentSuit) const
+int Game::getSuitBonus(const string& playerSuit, const string& opponentSuit) const
 {
 	const string suits[5] = {
 		"Mercury", "Venus", "Mars", "Jupiter", "Saturn"
@@ -265,10 +261,25 @@ int FluxGame::getSuitBonus(const string& playerSuit, const string& opponentSuit)
 	return 0;
 }
 
-void FluxGame::displayScores() const
+void Game::displayScores() const
 {
 	cout << endl;
 	cout << "--- Scoreboard ---" << endl;
 	cout << "Computer: " << this->computerScore << endl;
 	cout << "Human: " << this->humanScore << endl;
+}
+
+void Game::displayCard(const Card* card, const string& playerName) const 
+{
+
+	// Check that the card pointer is valid.
+	if (card == nullptr)
+	{
+		cout << playerName << ": No card available." << endl;
+		return;
+	}
+
+	// Display the player's card.
+	cout << playerName << ": " << card->getValue()
+		<< " of " << card->getSuit() << endl;
 }

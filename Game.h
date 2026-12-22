@@ -5,7 +5,7 @@
 /**
  * @brief Manages the rules and flow of a Flux Deck game.
  */
-class FluxGame
+class Game
 {
 private:
 	// The deck used during the game.
@@ -54,6 +54,14 @@ private:
 	void displayScores() const;
 
 	/**
+	 * @brief Displays a player's card.
+	 *
+	 * @param card Pointer to the card to display.
+	 * @param playerName Name of the player who owns the card.
+	 */
+	void displayCard(const Card* card, const std::string& playerName) const;
+
+	/**
 	 * @brief Plays a single round of Flux Deck.
 	 *
 	 * @details Applies the three game stages and updates the players' scores.
@@ -64,7 +72,7 @@ public:
 	/**
 	 * @brief Constructs a new Flux Deck game. 
 	 */
-	FluxGame();
+	Game();
 
 	/**
 	 * @brief Starts and manages the Flux Deck game.
