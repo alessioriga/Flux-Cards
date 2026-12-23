@@ -81,6 +81,15 @@ int main()
 
     cout << "Stage 3 charge comparison tests passed!" << endl;
 
+    // Create a new game to verify the initial scores.
+    Game game;
+
+    // Verify that both players start with zero points.
+    assert(game.getComputerScore() == 0);
+    assert(game.getHumanScore() == 0);
+
+    cout << "Initial scores test passed!" << endl;
+
     // Verify that the human wins with a negative charge in odd rounds.
     assert(Game::compareCharges(true, false, 1) == 2);
 
@@ -136,7 +145,7 @@ int main()
     cout << "Unique cards test passed!" << endl;
 
     // Store the original card positions.
-    const Card* originalCards[50];
+    const Card* originalCards[50] = {};
 
     for (size_t i = 0; i < deck.getCardCount(); i++)
     {

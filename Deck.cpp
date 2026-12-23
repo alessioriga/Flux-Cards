@@ -7,6 +7,9 @@ using namespace std;
 
 Deck::Deck()
 {
+	// Reserve enough space for all 50 cards.
+	this->cards.reserve(50);
+
 	string suits[5] = {
 		"Mercury", "Venus", "Mars", "Jupiter", "Saturn"
 	};

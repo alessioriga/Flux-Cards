@@ -16,8 +16,51 @@ Game::Game()
 	this->computerScore = 0;
 	this->humanScore = 0;
 
+	// Start drawing cards from the beginning of the deck.
+	this->nextCardIndex = 0;
+
 	// Shuffle the deck when a game is created.
 	this->deck.shuffle();
+
+	// Deal five cards to each player.
+	for (int i = 0; i < 5; i++)
+	{
+		this->computerHand.push_back(this->deck.getCard(this->nextCardIndex));
+		this->nextCardIndex++;
+
+		this->humanHand.push_back(this->deck.getCard(this->nextCardIndex));
+		this->nextCardIndex++;
+	}
+}
+
+int Game::getComputerScore() const
+{
+	return this->computerScore;
+}
+
+int Game::getHumanScore() const
+{
+	return this->humanScore;
+}
+
+void Game::awardPoints(int result, bool awardDrawPoints)
+{
+	// Award one point to the computer.
+	if (result == 1)
+	{
+		this->computerScore++;
+	}
+	// Award one point to the human player.
+	else if (result == 2)
+	{
+		this->humanScore++;
+	}
+	// Award one point to each player for a Stage 3 draw.
+	else if (result == 0 && awardDrawPoints)
+	{
+		this->computerScore++;
+		this->humanScore++;
+	}
 }
 
 void Game::play()
@@ -40,6 +83,7 @@ void Game::play()
 		// Move to the next round.
 		this->currentRound++;
 	}
+
 	// Display the final game result.
 	cout << endl;
 	cout << "--- Final Result ---" << endl;
@@ -63,13 +107,21 @@ void Game::play()
 
 bool Game::playRound()
 {
-	// Calculate the card positions for the current round.
-	size_t computerIndex = (this->currentRound - 1) * 2;
-	size_t humanIndex = computerIndex + 1;
 
-	// Get two different cards for each round.
-	const Card* computerCard = this->deck.getCard(computerIndex);
-	const Card* humanCard = this->deck.getCard(humanIndex);
+	// Check that both players have cards available.
+	if (this->computerHand.empty() || this->humanHand.empty())
+	{
+		cout << "Error: A player has no cards available." << endl;
+		return false;
+	}
+
+	// Display the number of cards in each player's hand.
+	cout << "Computer hand: " << this->computerHand.size() << " cards" << endl;
+	cout << "Human hand: " << this->humanHand.size() << " cards" << endl;
+
+	// Automatically select the first card from each hand.
+	const Card* computerCard = this->computerHand.front();
+	const Card* humanCard = this->humanHand.front();
 
 	// Ensure both card pointers are valid before using them.
 	if (computerCard == nullptr || humanCard == nullptr)
@@ -77,6 +129,17 @@ bool Game::playRound()
 		cout << "Error: Unable to retrieve the cards for this round." << endl;
 		return false;
 	}
+
+	// Remove the played cards from both hands.
+	this->computerHand.erase(this->computerHand.begin());
+	this->humanHand.erase(this->humanHand.begin());
+
+	// Draw a replacement card for each player.
+	this->computerHand.push_back(this->deck.getCard(this->nextCardIndex));
+	this->nextCardIndex++;
+
+	this->humanHand.push_back(this->deck.getCard(this->nextCardIndex));
+	this->nextCardIndex++;
 
 	// Display the cards selected for the round.
 	this->displayCard(computerCard, "Computer");
@@ -89,9 +152,6 @@ bool Game::playRound()
 	// Get the charge of each card.
 	bool computerCharge = computerCard->getCharge();
 	bool humanCharge = humanCard->getCharge();
-
-	// Display the current round.
-	cout << "Round: " << this->currentRound << endl;
 
 	// Apply the Stage 1 value adjustment.
 	computerValue = Game::adjustCardValue(computerValue, this->currentRound);
@@ -107,6 +167,9 @@ bool Game::playRound()
 
 	if (computerOutOfRange && humanOutOfRange)
 	{
+		// No points are awarded for a Stage 1 draw.
+		this->awardPoints(0, false);
+
 		cout << "Draw! Both cards are out of range." << endl;
 		this->displayScores();
 		return true;
@@ -114,7 +177,7 @@ bool Game::playRound()
 	else if (computerOutOfRange)
 	{
 		// Award one point to the human player.
-		this->humanScore++;
+		this->awardPoints(2, false);
 
 		cout << "Human wins! Computer card is out of range." << endl;
 		this->displayScores();
@@ -122,10 +185,10 @@ bool Game::playRound()
 	}
 	else if (humanOutOfRange)
 	{
-		// Award one point to the computer
-		this->computerScore++;
+		// Award one point to the computer.
+		this->awardPoints(1, false);
 
-		cout << "Computer wins! Human card is out of range" << endl;
+		cout << "Computer wins! Human card is out of range." << endl;
 		this->displayScores();
 		return true;
 	}
@@ -157,14 +220,14 @@ bool Game::playRound()
 	if (computerValue > humanValue)
 	{
 		// Award one point to the computer.
-		this->computerScore++;
+		this->awardPoints(1, false);
 
 		cout << "Computer wins!" << endl;
 	}
 	else if (humanValue > computerValue)
 	{
 		// Award one point to the human player.
-		this->humanScore++;
+		this->awardPoints(2, false);
 
 		cout << "Human wins!" << endl;
 	}
@@ -180,22 +243,21 @@ bool Game::playRound()
 		if (chargeResult == 0)
 		{
 			// Award one point to each player.
-			this->computerScore++;
-			this->humanScore++;
+			this->awardPoints(0, true);
 
 			cout << "Draw! Both cards have the same charge." << endl;
 		}
 		else if (chargeResult == 1)
 		{
 			// Award one point to the computer.
-			this->computerScore++;
+			this->awardPoints(1, false);
 
 			cout << "Computer wins by charge." << endl;
 		}
 		else
 		{
 			// Award one point to the human player.
-			this->humanScore++;
+			this->awardPoints(2, false);
 
 			cout << "Human wins by charge." << endl;
 		}
@@ -322,7 +384,9 @@ void Game::displayCard(const Card* card, const string& playerName) const
 		return;
 	}
 
-	// Display the player's card.
+	// Display the player's card, including its charge.
 	cout << playerName << ": " << card->getValue()
-		<< " of " << card->getSuit() << endl;
+		<< " of " << card->getSuit()
+		<< " (" << (card->getCharge() ? "Positive" : "Negative") << ")"
+		<< endl;
 }

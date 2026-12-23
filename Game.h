@@ -1,5 +1,6 @@
 #pragma once
 
+#include <vector>
 #include "Deck.h"
 
 /**
@@ -10,6 +11,21 @@ class Game
 private:
 	// The deck used during the game.
 	Deck deck;
+
+	/**
+	 * @brief Stores the computer's current cards.
+	 */
+	std::vector<const Card*> computerHand;
+
+	/**
+	 * @brief Stores the human player's current cards.
+	 */
+	std::vector<const Card*> humanHand;
+
+	/**
+	 * @brief Stores the index of the next available card in the deck.
+	 */
+	std::size_t nextCardIndex;
 
 	/**
 	 * @brief Stores the current round number.
@@ -27,7 +43,7 @@ private:
 	int computerScore;
 
 	/**
-	 * @brief Stores the human player's total scores.
+	 * @brief Stores the human player's total score.
 	 */
 	int humanScore;
 
@@ -61,6 +77,14 @@ private:
 	 */
 	bool playRound();
 
+	/**
+	 * @brief Updates the scores based on a round result.
+	 *
+	 * @param result 0 for a draw, 1 for a computer win, or 2 for a human win.
+	 * @param awardDrawPoints True if both players should receive a point for a draw.
+	 */
+	void awardPoints(int result, bool awardDrawPoints);
+
 public:
 	/**
 	 * @brief Constructs a new Flux Deck game. 
@@ -71,6 +95,20 @@ public:
 	 * @brief Starts and manages the Flux Deck game.
 	 */
 	void play();
+
+	/**
+	 * @brief Returns the computer's current score.
+	 *
+	 * @return The computer's total score.
+	 */
+	int getComputerScore() const;
+
+	/**
+	 * @brief Returns the human player's current score.
+	 *
+	 * @return The human player's total score.
+	 */
+	int getHumanScore() const;
 
 	/**
 	 * @brief Adjusts a card's value according to the round number.
@@ -104,7 +142,8 @@ public:
 	 * @param computerCharge The computer card's charge.
 	 * @param humanCharge The human card's charge.
 	 * @param round The current round number.
-	 * @return 1 if the computer wins, 2 if the human wins, or 0 for a draw.
+	 * 
+	 * @return 0 for a draw, 1 if the computer wins, or 2 if the human wins.
 	 */
 	static int compareCharges(bool computerCharge, bool humanCharge, int round);
 

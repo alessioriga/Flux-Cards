@@ -33,7 +33,7 @@ public:
      * @brief Returns the card's planetary suit.
      * @return The card's suit.
      */
-    std::string getSuit() const;
+    const std::string& getSuit() const;
 
     /**
      * @brief Returns the card's charge.

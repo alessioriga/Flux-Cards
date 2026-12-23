@@ -14,12 +14,12 @@ char Card::getValue() const
 	return this->value;
 }
 
-string Card::getSuit() const
+const std::string& Card::getSuit() const
 {
 	return this->suit;
 }
 
 bool Card::getCharge() const
 {
-    return this->charge;
+	return this->charge;
 }
