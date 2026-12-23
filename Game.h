@@ -40,15 +40,6 @@ private:
 	int getCardValue(char value) const;
 
 	/**
-	 * @brief Calculates the bonus awarded by comparing two planetary suits.
-	 * 
-	 * @param playerSuit The suit of the player's card.
-	 * @param opponentSuit The suit of the opponent's card.
-	 * @return The bonus value: 0, 1 or 2.
-	 */
-	int getSuitBonus(const std::string& playerSuit, const std::string& opponentSuit) const;
-
-	/**
 	 * @brief Displays the current scores of both players.
 	 */
 	void displayScores() const;
@@ -80,4 +71,41 @@ public:
 	 * @brief Starts and manages the Flux Deck game.
 	 */
 	void play();
+
+	/**
+	 * @brief Adjusts a card's value according to the round number.
+	 *
+	 * @param value The original numerical value of the card.
+	 * @param round The current round number.
+	 * @return The adjusted card value.
+	 */
+	static int adjustCardValue(int value, int round);
+
+	/**
+	 * @brief Calculates the bonus based on two planetary suits.
+	 *
+	 * @param playerSuit The suit of the player's card.
+	 * @param opponentSuit The suit of the opponent's card.
+	 * @return The suit bonus (0, 1 or 2).
+	 */
+	static int getSuitBonus(const std::string& playerSuit, const std::string& opponentSuit);
+
+	/**
+	 * @brief Determines the winning charge for a round.
+	 *
+	 * @param round The current round number.
+	 * @return True for a positive charge, false for a negative charge.
+	 */
+	static bool getWinningCharge(int round);
+
+	/**
+	 * @brief Determines the result when two cards have equal values.
+	 *
+	 * @param computerCharge The computer card's charge.
+	 * @param humanCharge The human card's charge.
+	 * @param round The current round number.
+	 * @return 1 if the computer wins, 2 if the human wins, or 0 for a draw.
+	 */
+	static int compareCharges(bool computerCharge, bool humanCharge, int round);
+
 };

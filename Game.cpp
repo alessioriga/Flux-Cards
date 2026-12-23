@@ -94,16 +94,8 @@ bool Game::playRound()
 	cout << "Round: " << this->currentRound << endl;
 
 	// Apply the Stage 1 value adjustment.
-	if (this->currentRound % 2 != 0)
-	{
-		computerValue--;
-		humanValue--;
-	}
-	else
-	{
-		computerValue++;
-		humanValue++;
-	}
+	computerValue = Game::adjustCardValue(computerValue, this->currentRound);
+	humanValue = Game::adjustCardValue(humanValue, this->currentRound);
 
 	// Display the numerical values for testing.
 	cout << "Computer value: " << computerValue << endl;
@@ -179,7 +171,13 @@ bool Game::playRound()
 	else
 	{
 		// Stage 3: Compare card charges when values are equal.
-		if (computerCharge == humanCharge)
+		int chargeResult = Game::compareCharges(
+			computerCharge,
+			humanCharge,
+			this->currentRound
+		);
+
+		if (chargeResult == 0)
 		{
 			// Award one point to each player.
 			this->computerScore++;
@@ -187,25 +185,19 @@ bool Game::playRound()
 
 			cout << "Draw! Both cards have the same charge." << endl;
 		}
+		else if (chargeResult == 1)
+		{
+			// Award one point to the computer.
+			this->computerScore++;
+
+			cout << "Computer wins by charge." << endl;
+		}
 		else
 		{
-			// Determine the winning charge based on the round number.
-			bool winningCharge = (this->currentRound % 2 == 0);
+			// Award one point to the human player.
+			this->humanScore++;
 
-			if (computerCharge == winningCharge)
-			{
-				// Award one point to the computer.
-				this->computerScore++;
-
-				cout << "Computer wins by charge" << endl;
-			}
-			else
-			{
-				// Award one point to the human player.
-				this->humanScore++;
-
-				cout << "Human wins by charges." << endl;
-			}
+			cout << "Human wins by charge." << endl;
 		}
 	}
 
@@ -213,6 +205,18 @@ bool Game::playRound()
 	this->displayScores();
 
 	return true;
+}
+
+int Game::adjustCardValue(int value, int round)
+{
+	// Decrease the card value during odd rounds.
+	if (round % 2 != 0)
+	{
+		return value - 1;
+	}
+
+	// Increase the card value during even rounds.
+	return value + 1;
 }
 
 int Game::getCardValue(char value) const
@@ -234,7 +238,7 @@ int Game::getCardValue(char value) const
 	}
 }
 
-int Game::getSuitBonus(const string& playerSuit, const string& opponentSuit) const
+int Game::getSuitBonus(const string& playerSuit, const string& opponentSuit)
 {
 	const string suits[5] = {
 		"Mercury", "Venus", "Mars", "Jupiter", "Saturn"
@@ -271,6 +275,34 @@ int Game::getSuitBonus(const string& playerSuit, const string& opponentSuit) con
 		return distance;
 	}
 	return 0;
+}
+
+bool Game::getWinningCharge(int round)
+{
+	// Positive charge wins in even rounds.
+	// Negative charge wins in odd rounds.
+	return round % 2 == 0;
+}
+
+int Game::compareCharges(bool computerCharge, bool humanCharge, int round)
+{
+	// Return a draw if both cards have the same charge.
+	if (computerCharge == humanCharge)
+	{
+		return 0;
+	}
+
+	// Determine which charge wins in the current round.
+	bool winningCharge = Game::getWinningCharge(round);
+
+	// Check whether the computer has the winning charge.
+	if (computerCharge == winningCharge)
+	{
+		return 1;
+	}
+
+	// Otherwise, the human player wins.
+	return 2;
 }
 
 void Game::displayScores() const

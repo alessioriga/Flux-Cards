@@ -4,6 +4,7 @@
 
 #include "Deck.h"
 #include "Card.h"
+#include "Game.h"
 
 using namespace std;
 
@@ -31,6 +32,67 @@ int main()
     assert(negativeCard.getCharge() == false);
 
     cout << "Negative charge card test passed!" << endl;
+
+    // Verify Stage 1 adjustments for odd rounds.
+    assert(Game::adjustCardValue(3, 1) == 2);
+    assert(Game::adjustCardValue(1, 3) == 0);
+
+    // Verify Stage 1 adjustments for even rounds.
+    assert(Game::adjustCardValue(3, 2) == 4);
+    assert(Game::adjustCardValue(5, 4) == 6);
+
+    cout << "Stage 1 value adjustment tests passed!" << endl;
+
+    // Verify a narrow win gives a bonus of one.
+    assert(Game::getSuitBonus("Mercury", "Venus") == 1);
+
+    // Verify a decisive win gives a bonus of two.
+    assert(Game::getSuitBonus("Mercury", "Mars") == 2);
+
+    // Verify that the same suit gives no bonus.
+    assert(Game::getSuitBonus("Mercury", "Mercury") == 0);
+
+    // Verify that the losing suit receives no bonus.
+    assert(Game::getSuitBonus("Venus", "Mercury") == 0);
+
+    cout << "Stage 2 suit bonus tests passed!" << endl;
+
+    // Verify that negative charge wins in odd rounds.
+    assert(Game::getWinningCharge(1) == false);
+    assert(Game::getWinningCharge(3) == false);
+    assert(Game::getWinningCharge(5) == false);
+
+    // Verify that positive charge wins in even rounds.
+    assert(Game::getWinningCharge(2) == true);
+    assert(Game::getWinningCharge(4) == true);
+    assert(Game::getWinningCharge(6) == true);
+
+    cout << "Stage 3 winning charge tests passed!" << endl;
+
+    // Verify that the computer wins with a negative charge in odd rounds.
+    assert(Game::compareCharges(false, true, 1) == 1);
+
+    // Verify that the human wins with a positive charge in even rounds.
+    assert(Game::compareCharges(false, true, 2) == 2);
+
+    // Verify that equal charges result in a draw.
+    assert(Game::compareCharges(true, true, 1) == 0);
+    assert(Game::compareCharges(false, false, 2) == 0);
+
+    cout << "Stage 3 charge comparison tests passed!" << endl;
+
+    // Verify that the human wins with a negative charge in odd rounds.
+    assert(Game::compareCharges(true, false, 1) == 2);
+
+    // Verify that the computer wins with a positive charge in even rounds.
+    assert(Game::compareCharges(true, false, 2) == 1);
+
+    // Verify the circular suit order.
+    assert(Game::getSuitBonus("Saturn", "Mercury") == 1);
+    assert(Game::getSuitBonus("Saturn", "Venus") == 2);
+
+    // Verify that the reverse direction gives no bonus.
+    assert(Game::getSuitBonus("Mercury", "Saturn") == 0);
 
     // Verify that the deck contains exactly 50 cards.
     assert(deck.getCardCount() == 50);
